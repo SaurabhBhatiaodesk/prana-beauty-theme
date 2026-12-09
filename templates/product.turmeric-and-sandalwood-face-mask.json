@@ -745,12 +745,25 @@
         "faq_6",
         "faq_7"
       ]
+    },
+    "customer_photos_pcp1": {
+      "type": "prana-customer-photos",
+      "settings": {
+        "heading": "Customer Photos",
+        "subheading": "",
+        "photo_sets": "turmeric-and-sandalwood-face-mask=mask:22\nsaffron-glow-serum=serum:18\nbakuchiol=bakuchiol:12\nsaffron-radiance-moisturizer=moisturizer:7",
+        "max_photos": 30,
+        "padding_top": 40,
+        "padding_bottom": 20,
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
     "main",
     "results",
     "reviews",
+    "customer_photos_pcp1",
     "journeys",
     "science",
     "bridal",

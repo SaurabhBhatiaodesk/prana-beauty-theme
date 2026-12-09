@@ -1,0 +1,140 @@
+{%- comment -%}
+  Customer photos (UGC) for product pages. Photos are theme assets named prana-ugc-<key>-01.jpg, -02.jpg, ...
+  The "Photo sets" setting maps a product handle to its asset key and photo count, one per line: handle=key:count
+{%- endcomment -%}
+{%- liquid
+  assign photo_key = blank
+  assign photo_count = 0
+  assign set_lines = section.settings.photo_sets | newline_to_br | split: '<br />'
+  for line in set_lines
+    assign clean = line | strip
+    assign parts = clean | split: '='
+    if parts.size == 2
+      assign line_handle = parts[0] | strip
+      if line_handle == product.handle
+        assign key_parts = parts[1] | split: ':'
+        assign photo_key = key_parts[0] | strip
+        assign photo_count = key_parts[1] | strip | plus: 0
+      endif
+    endif
+  endfor
+  assign max_photos = section.settings.max_photos | plus: 0
+  if photo_count > max_photos
+    assign photo_count = max_photos
+  endif
+-%}
+
+{%- if photo_key != blank and photo_count > 0 -%}
+  <section
+    class="pcp color-{{ section.settings.color_scheme }}"
+    id="pcp-{{ section.id }}"
+    style="--pcp-pt: {{ section.settings.padding_top }}px; --pcp-pb: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="pcp__inner page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pcp__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="pcp__sub">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      <ul class="pcp__grid" role="list">
+        {%- for i in (1..photo_count) -%}
+          {%- capture file_name -%}prana-ugc-{{ photo_key }}-{% if i < 10 %}0{% endif %}{{ i }}.jpg{%- endcapture -%}
+          <li class="pcp__item">
+            <button
+              type="button"
+              class="pcp__thumb"
+              data-pcp-full="{{ file_name | asset_img_url: '1200x' }}"
+              aria-label="{{ product.title | escape }} customer photo {{ i }} of {{ photo_count }}"
+            >
+              <img
+                src="{{ file_name | asset_img_url: '400x' }}"
+                srcset="{{ file_name | asset_img_url: '300x' }} 300w, {{ file_name | asset_img_url: '500x' }} 500w"
+                sizes="(max-width: 749px) 45vw, 220px"
+                alt="{{ product.title | escape }} customer photo {{ i }}"
+                loading="lazy"
+                width="400"
+                height="533"
+              >
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <dialog class="pcp__dialog" aria-label="Customer photo">
+      <button type="button" class="pcp__close" aria-label="Close">&times;</button>
+      <img class="pcp__full" src="" alt="">
+    </dialog>
+  </section>
+
+  <style>
+    #pcp-{{ section.id }} { padding: var(--pcp-pt) 0 var(--pcp-pb); }
+    #pcp-{{ section.id }} .pcp__heading { text-align: center; margin: 0 0 8px; }
+    #pcp-{{ section.id }} .pcp__sub { text-align: center; margin: 0 0 24px; opacity: .8; }
+    #pcp-{{ section.id }} .pcp__grid {
+      list-style: none; margin: 0; padding: 0 0 8px;
+      display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px;
+      overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    }
+    #pcp-{{ section.id }} .pcp__item { scroll-snap-align: start; }
+    #pcp-{{ section.id }} .pcp__thumb {
+      display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
+      aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px;
+    }
+    #pcp-{{ section.id }} .pcp__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+    #pcp-{{ section.id }} .pcp__thumb:hover img { transform: scale(1.04); }
+    #pcp-{{ section.id }} .pcp__dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+    #pcp-{{ section.id }} .pcp__dialog::backdrop { background: rgba(0,0,0,.8); }
+    #pcp-{{ section.id }} .pcp__full { display: block; max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 8px; }
+    #pcp-{{ section.id }} .pcp__close {
+      position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%;
+      border: 0; background: rgba(255,255,255,.9); color: #000; font-size: 24px; line-height: 1; cursor: pointer;
+    }
+    @media (max-width: 749px) {
+      #pcp-{{ section.id }} .pcp__grid { grid-auto-columns: 45vw; gap: 8px; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var root = document.getElementById('pcp-{{ section.id }}');
+      if (!root) return;
+      var dialog = root.querySelector('.pcp__dialog');
+      var full = root.querySelector('.pcp__full');
+      root.addEventListener('click', function (event) {
+        var thumb = event.target.closest('.pcp__thumb');
+        if (thumb && dialog.showModal) {
+          full.src = thumb.getAttribute('data-pcp-full');
+          full.alt = thumb.getAttribute('aria-label');
+          dialog.showModal();
+          return;
+        }
+        if (event.target.closest('.pcp__close') || event.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer photos",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Photos" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    {
+      "type": "textarea",
+      "id": "photo_sets",
+      "label": "Photo sets",
+      "info": "One line per product: product-handle=key:count. Photos are theme assets named prana-ugc-key-01.jpg, prana-ugc-key-02.jpg, ...",
+      "default": "turmeric-and-sandalwood-face-mask=mask:22\nsaffron-glow-serum=serum:18\nbakuchiol=bakuchiol:12\nsaffron-radiance-moisturizer=moisturizer:7"
+    },
+    { "type": "range", "id": "max_photos", "label": "Maximum photos", "min": 4, "max": 30, "step": 1, "default": 30 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 20 }
+  ],
+  "presets": [{ "name": "Customer photos" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

@@ -791,6 +791,18 @@
         "padding-block-start": 50,
         "padding-block-end": 50
       }
+    },
+    "customer_photos_pcp1": {
+      "type": "prana-customer-photos",
+      "settings": {
+        "heading": "Customer Photos",
+        "subheading": "",
+        "photo_sets": "turmeric-and-sandalwood-face-mask=mask:22\nsaffron-glow-serum=serum:18\nbakuchiol=bakuchiol:12\nsaffron-radiance-moisturizer=moisturizer:7",
+        "max_photos": 30,
+        "padding_top": 40,
+        "padding_bottom": 20,
+        "color_scheme": "scheme-a81820a6-7aeb-4163-b47e-0e82fd29223d"
+      }
     }
   },
   "order": [
@@ -802,6 +814,7 @@
     "clinic_data_pdp_dp8qWg",
     "1765535430ded7c91a",
     "custom_faq_center_Et6tRx",
+    "customer_photos_pcp1",
     "custom_liquid_xqWARh",
     "sacred_rituals_section_pWWRLx",
     "17654505427fb1d7ab"
