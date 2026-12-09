@@ -48,7 +48,9 @@
                           UK: the "By Ritual" group only links to sutras hidden in the UK, so show the UK sutras
                           ("Three Sacred Sets", taken from the "Seven Sacred Sets" menu group) in its place.
                         {%- endcomment -%}
-                        {%- if localization.country.iso_code == 'GB' and child_link.title == 'By Ritual' -%}
+                        {%- assign parent_has_sets = false -%}
+                        {%- for sibling in link.links -%}{%- if sibling.title == 'Seven Sacred Sets' -%}{%- assign parent_has_sets = true -%}{%- endif -%}{%- endfor -%}
+                        {%- if localization.country.iso_code == 'GB' and child_link.title == 'By Ritual' and parent_has_sets == false -%}
                           {%- liquid
                             assign uk_sets = blank
                             for top_link in linklists[section.settings.main_menu_left].links
