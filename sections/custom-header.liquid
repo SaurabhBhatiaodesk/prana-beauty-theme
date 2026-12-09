@@ -44,6 +44,33 @@
                   {% if link.links != blank %}
                     <div class="drop">
                       {% for child_link in link.links %}
+                        {%- comment -%}
+                          UK: the "By Ritual" group only links to sutras hidden in the UK, so show the UK sutras
+                          ("Three Sacred Sets", taken from the "Seven Sacred Sets" menu group) in its place.
+                        {%- endcomment -%}
+                        {%- if localization.country.iso_code == 'GB' and child_link.title == 'By Ritual' -%}
+                          {%- liquid
+                            assign uk_sets = blank
+                            for top_link in linklists[section.settings.main_menu_left].links
+                              for group_link in top_link.links
+                                if group_link.title == 'Seven Sacred Sets'
+                                  assign uk_sets = group_link
+                                endif
+                              endfor
+                            endfor
+                            assign uk_hidden_handles = settings.uk_hidden_pages | remove: ' ' | downcase | split: ','
+                          -%}
+                          {%- if uk_sets != blank -%}
+                            <div class="sub-menu">
+                              <div class="drop-head">Three Sacred Sets</div>
+                              {%- for set_link in uk_sets.links -%}
+                                {%- assign set_handle = set_link.url | split: '/pages/' | last | split: '?' | first | split: '/' | first | downcase -%}
+                                {%- unless uk_hidden_handles contains set_handle -%}<a href="{{ set_link.url }}">{{ set_link.title }}</a>{%- endunless -%}
+                              {%- endfor -%}
+                            </div>
+                          {%- endif -%}
+                          {%- continue -%}
+                        {%- endif -%}
                         {% if child_link.links != blank %}
                           <div class="sub-menu">
                             <div class="drop-head">{% render 'prana-nav-group-title', nav_link: child_link %}</div>

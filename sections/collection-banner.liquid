@@ -48,6 +48,11 @@ Metafield: collection.metafields.custom.banner
   {% assign custom_banner = collection.metafields.custom.banner %}
   {% assign default_banner = section.settings.default_banner %}
   {% assign default_banner_mobile = section.settings.default_banner_mobile %}
+  {%- comment -%} UK (GB) can use its own banner, e.g. a product sold in the UK store. {%- endcomment -%}
+  {%- if localization.country.iso_code == 'GB' and section.settings.uk_banner != blank -%}
+    {%- assign default_banner = section.settings.uk_banner -%}
+    {%- assign default_banner_mobile = section.settings.uk_banner_mobile | default: section.settings.uk_banner -%}
+  {%- endif -%}
 {% comment %} 
   {% if custom_banner != blank %}
     <!-- CUSTOM COLLECTION BANNER -->
@@ -229,6 +234,18 @@ Metafield: collection.metafields.custom.banner
       "id": "default_banner_mobile",
       "label": "Mobile Default Banner Image",
       "info": "Shown only on mobile if available"
+    },
+    {
+      "type": "image_picker",
+      "id": "uk_banner",
+      "label": "UK banner image",
+      "info": "Shown instead of the default banner to visitors in the United Kingdom"
+    },
+    {
+      "type": "image_picker",
+      "id": "uk_banner_mobile",
+      "label": "UK mobile banner image",
+      "info": "Leave empty to use the UK banner on mobile too"
     },
     {
       "type": "text",

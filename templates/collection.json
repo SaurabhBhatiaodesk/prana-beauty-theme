@@ -16,7 +16,8 @@
         "default_banner": "shopify://shop_images/prana-skincare-banner.png",
         "default_banner_mobile": "shopify://shop_images/prana-clay-mask-application.png",
         "title": "Discover Our Beauty Collection",
-        "subtitle": "A curated selection of skincare and makeup essentials crafted to elevate your routine with quality and care."
+        "subtitle": "A curated selection of skincare and makeup essentials crafted to elevate your routine with quality and care.",
+        "uk_banner": "shopify://shop_images/SOUNDARYA_-_TURMERIC_mask_and_Saffron_glow_serum.jpg"
       }
     },
     "main": {
