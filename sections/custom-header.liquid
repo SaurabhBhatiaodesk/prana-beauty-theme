@@ -28,8 +28,18 @@
           {% if section.settings.main_menu_left != blank %}
             <ul>
               {% for link in linklists[section.settings.main_menu_left].links %}
+                {%- comment -%}
+                  UK: a top-level item that points to a page hidden in the UK (e.g. Prana Sutras -> Shuddhi) would be
+                  hidden by prana-market-visibility.js together with its dropdown, so point it to the first UK sutra.
+                {%- endcomment -%}
+                {%- assign top_href = link.url -%}
+                {%- if localization.country.iso_code == 'GB' and link.url contains '/pages/' -%}
+                  {%- assign top_hidden = settings.uk_hidden_pages | remove: ' ' | downcase | split: ',' -%}
+                  {%- assign top_handle = link.url | split: '/pages/' | last | split: '?' | first | split: '/' | first | downcase -%}
+                  {%- if top_hidden contains top_handle -%}{%- assign top_href = routes.root_url | append: 'pages/tejas' | replace: '//', '/' -%}{%- endif -%}
+                {%- endif -%}
                 <li class="has-drop main-menu">
-                  <a href="{{ link.url }}" style="cursor:pointer;">
+                  <a href="{{ top_href }}" style="cursor:pointer;">
                     {{- link.title -}}
 
                     {%- if link.links != blank -%}
