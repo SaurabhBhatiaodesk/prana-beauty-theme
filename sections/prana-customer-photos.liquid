@@ -83,7 +83,7 @@
     }
     #pcp-{{ section.id }} .pcp__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
     #pcp-{{ section.id }} .pcp__thumb:hover img { transform: scale(1.04); }
-    #pcp-{{ section.id }} .pcp__dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+    #pcp-{{ section.id }} .pcp__dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; overflow: visible; }
     #pcp-{{ section.id }} .pcp__dialog::backdrop { background: rgba(0,0,0,.8); }
     #pcp-{{ section.id }} .pcp__full { display: block; max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 8px; }
     #pcp-{{ section.id }} .pcp__close {
